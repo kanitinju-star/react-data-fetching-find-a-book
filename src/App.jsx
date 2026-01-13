@@ -14,14 +14,17 @@ function App() {
     setStatus("loading");
     try {
       let response = await axios.get("https://www.googleapis.com/books/v1/volumes?q=" + query);
-      setBooks(response.data.items);
+      setBooks(response.data.items || []);
       setStatus("success");
     } catch (error) {
       setStatus("error");
     }
   }
   useEffect(() => {
-    searchBooks(search);
+    const timeout = setTimeout(() => {
+      searchBooks(search);
+    }, 500);
+    return () => clearTimeout(timeout);
   }, [search]);
   return <div className="App">
     <h1>Find a Book</h1>
